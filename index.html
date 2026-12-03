@@ -1,0 +1,143 @@
+<!<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRL - Bangladesh Railway Live</title>
+
+  <!-- Leaflet Map (ফ্রি ম্যাপ লাইব্রেরি) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- নিজস্ব CSS ও JS ফাইল লিংক -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- উপরের হেডার ও অ্যাডমিন বাটন -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">BRL</span>
+      <div>
+        <h1>BRL Tracker</h1>
+        <small>Bangladesh Railway Live</small>
+      </div>
+    </div>
+    <button id="openAdminBtn" class="admin-btn">Admin</button>
+  </header>
+
+  <!-- ট্রেন ও আপ/ডাউন সিলেক্টর বার -->
+  <section class="train-selector-bar">
+    <div class="row">
+      <label for="trainSelect">ট্রেন নির্বাচন:</label>
+      <select id="trainSelect"></select>
+    </div>
+    <div class="direction-toggle">
+      <button id="upBtn" class="dir-btn active" data-dir="UP">UP (আপ)</button>
+      <button id="downBtn" class="dir-btn" data-dir="DOWN">DOWN (ডাউন)</button>
+    </div>
+  </section>
+
+  <!-- মূল ৫টি ফিচার ট্যাব -->
+  <main id="appContent" class="content-area">
+
+    <!-- ১. লাইভ ম্যাপ ট্যাব -->
+    <section id="tab-map" class="tab-panel active">
+      <div class="live-status-card">
+        <div><strong>অবস্থা:</strong> <span id="liveStatusText">লোকেশন আপডেটের অপেক্ষায়</span></div>
+        <div><strong>স্পিড:</strong> <span id="liveSpeedText">0 km/h</span></div>
+      </div>
+      <div id="map"></div>
+      <button id="shareLocationBtn" class="primary-btn">আমার লাইভ লোকেশন শেয়ার করুন</button>
+    </section>
+
+    <!-- ২. ট্রেনের শিডিউল ট্যাব (UP ও DOWN আলাদা) -->
+    <section id="tab-schedule" class="tab-panel">
+      <h2 id="scheduleTitle">ট্রেনের শিডিউল</h2>
+      <div id="scheduleList" class="card-list"></div>
+    </section>
+
+    <!-- ৩. স্টেশনে কখন কোন ট্রেন প্রবেশ করে -->
+    <section id="tab-station" class="tab-panel">
+      <h2>স্টেশন অনুযায়ী ট্রেনের সময়সূচী</h2>
+      <input type="text" id="stationSearchInput" class="input-box" placeholder="স্টেশনের নাম লিখুন (যেমন: ঢাকা, ঈশ্বরদী, বামনডাঙ্গা)..." />
+      <div id="stationResults" class="card-list"></div>
+    </section>
+
+    <!-- ৪. ট্রেনের ইনফর্মেশন ট্যাব -->
+    <section id="tab-info" class="tab-panel">
+      <h2>ট্রেনের তথ্য</h2>
+      <div id="trainInfoBox" class="info-card"></div>
+    </section>
+
+    <!-- ৫. চ্যাট বক্স (প্রতিটি ট্রেনের UP ও DOWN আলাদা) -->
+    <section id="tab-chat" class="tab-panel">
+      <h2 id="chatRoomTitle">লাইভ চ্যাট রুম</h2>
+      <div id="chatMessages" class="chat-box"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chatUserInput" class="input-box small-input" placeholder="আপনার নাম" />
+        <input type="text" id="chatMsgInput" class="input-box" placeholder="মেসেজ লিখুন..." />
+        <button id="sendChatBtn" class="primary-btn">পাঠান</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- নিচের নেভিগেশন বার -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-map">ম্যাপ</button>
+    <button class="nav-btn" data-tab="tab-schedule">শিডিউল</button>
+    <button class="nav-btn" data-tab="tab-station">স্টেশন</button>
+    <button class="nav-btn" data-tab="tab-info">তথ্য</button>
+    <button class="nav-btn" data-tab="tab-chat">চ্যাট</button>
+  </nav>
+
+  <!-- অ্যাডমিন লগিন ও প্যানেল মোডাল -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>BRL Admin Panel</h3>
+        <button id="closeAdminBtn" class="close-btn">✕</button>
+      </div>
+
+      <!-- অ্যাডমিন লগিন ফর্ম -->
+      <div id="adminLoginBox">
+        <p class="hint">শুধুমাত্র অ্যাডমিন লগিন করে তথ্য ও শিডিউল আপডেট করতে পারবেন।</p>
+        <input type="email" id="adminEmail" class="input-box" placeholder="Admin Email" />
+        <input type="password" id="adminPass" class="input-box" placeholder="Admin Password" />
+        <button id="adminLoginSubmit" class="primary-btn full-width">লগিন করুন</button>
+      </div>
+
+      <!-- লগিন করার পর অ্যাডমিন কন্ট্রোল -->
+      <div id="adminDashboardBox" class="hidden">
+        <p class="success-text">অ্যাডমিন হিসেবে লগিন করা আছে।</p>
+
+        <h4>নতুন ট্রেন বা তথ্য যোগ/আপডেট করুন</h4>
+        <input type="text" id="admTrainName" class="input-box" placeholder="ট্রেনের নাম (যেমন: কুড়িগ্রাম এক্সপ্রেস)" />
+        <input type="text" id="admUpNum" class="input-box" placeholder="UP নম্বর (যেমন: 797)" />
+        <input type="text" id="admDownNum" class="input-box" placeholder="DOWN নম্বর (যেমন: 798)" />
+        <input type="text" id="admOffDay" class="input-box" placeholder="সাপ্তাহিক বন্ধের দিন" />
+        <input type="text" id="admRoute" class="input-box" placeholder="রুট (যেমন: ঢাকা - কুড়িগ্রাম)" />
+        <input type="text" id="admLocoCoach" class="input-box" placeholder="ইঞ্জিন ও কোচ তথ্য" />
+        <button id="saveTrainInfoBtn" class="primary-btn full-width">ট্রেনের তথ্য সেভ করুন</button>
+
+        <hr class="divider" />
+
+        <h4>স্টেশনের সময়সূচী যোগ করুন</h4>
+        <select id="admDirSelect" class="input-box">
+          <option value="UP">UP (আপ)</option>
+          <option value="DOWN">DOWN (ডাউন)</option>
+        </select>
+        <input type="text" id="admStationName" class="input-box" placeholder="স্টেশনের নাম" />
+        <input type="text" id="admArrivalTime" class="input-box" placeholder="প্রবেশ/আগমনের সময় (যেমন: 08:15 PM)" />
+        <input type="text" id="admDepartureTime" class="input-box" placeholder="ছাড়ার সময় (যেমন: 08:20 PM)" />
+        <button id="addStopBtn" class="primary-btn full-width">স্টেশন শিডিউল যুক্ত করুন</button>
+
+        <button id="adminLogoutBtn" class="secondary-btn full-width">লগআউট</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+:root {
+  --primary-color: #008037;
+  --secondary-color: #f4f6f8;
+  --text-dark: #333333;
+  --text-light: #ffffff;
+  --accent-color: #e67e22;
+  --danger-color: #e74c3c;
+  --border-color: #dddddd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--secondary-color);
+  color: var(--text-dark);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-badge {
+  background: var(--text-light);
+  color: var(--primary-color);
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 1.2rem;
+}
+
+.admin-btn {
+  background-color: #27ae60;
+  color: white;
+  border: 1px solid white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.train-selector-bar {
+  background: white;
+  padding: 15px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.row {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.direction-toggle {
+  display: flex;
+  gap: 10px;
+}
+
+.dir-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--primary-color);
+  background: white;
+  color: var(--primary-color);
+  font-weight: bold;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.dir-btn.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.content-area {
+  flex: 1;
+  padding: 15px;
+  padding-bottom: 70px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+#map {
+  height: 300px;
+  width: 100%;
+  border-radius: 8px;
+  margin: 10px 0;
+  border: 1px solid var(--border-color);
+}
+
+.live-status-card {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 5px solid var(--primary-color);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.primary-btn {
+  width: 100%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.input-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.info-card, .schedule-item {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.chat-box {
+  background: #e9ebee;
+  height: 250px;
+  border-radius: 8px;
+  padding: 10px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-msg {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 80%;
+  align-self: flex-start;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 5px;
+}
+
+.chat-input-row .input-box {
+  margin-bottom: 0;
+}
+
+.small-input {
+  flex: 1;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: white;
+  display: flex;
+  border-top: 1px solid var(--border-color);
+  z-index: 1000;
+}
+
+.nav-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-btn.active {
+  color: var(--primary-color);
+  border-top: 3px solid var(--primary-color);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: white;
+  width: 90%;
+  max-width: 500px;
+  padding: 20px;
+  border-radius: 8px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.divider {
+  margin: 15px 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.success-text {
+  color: var(--primary-color);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
